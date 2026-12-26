@@ -19,6 +19,10 @@ export const metadata: Metadata = {
   title: "MoviesBase",
 };
 
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
 export default async function LocaleLayout({
   children,
   params,

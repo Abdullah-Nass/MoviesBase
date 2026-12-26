@@ -2,7 +2,7 @@ import Button from "@/components/Button";
 import Pagination from "@/components/Pagination";
 import Section from "@/components/Section";
 import { fetchSearch } from "@/lib/tmdb";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import getPage from "@/lib/getPage";
 
@@ -14,12 +14,11 @@ export default async function SearchPage({
   const params = await searchParams;
   const currentPage = getPage(params.page);
   const q = params.q;
-  const locale = await getLocale();
   const t = await getTranslations();
   if (!q || !q.trim()) {
     redirect("/");
   }
-  const movies = await fetchSearch({ locale, q, page: currentPage });
+  const movies = await fetchSearch({ q, page: currentPage });
   const totalPages = movies?.total_pages ?? 0;
   console.log(movies);
   return (

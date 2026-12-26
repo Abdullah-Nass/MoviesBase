@@ -9,12 +9,14 @@ MoviesBase is a movie discovery app built with Next.js, TypeScript, Tailwind CSS
 - Browse trending, top-rated, and discover movie sections
 - Live search dropdown with debounced TanStack Query fetching, result caching, and full keyboard navigation (↑ ↓ Enter Escape)
 - Full search results page with server-side pagination
+- Cached TMDB genre data for 24 hours on the server
 - View movie detail pages
 - Browse movies by genre
 - Localized routes and messages for English, Arabic, and Spanish
 - Automatic RTL/LTR layout switching for Arabic
 - Responsive dark UI with reusable cards, sections, navbar, footer, and pagination
 - Graceful fallback UI when TMDB data is unavailable
+- Statically generated movie detail pages with daily revalidation; server-rendered trending and top-rated pages
 
 ## Tech Stack
 
@@ -122,6 +124,7 @@ The search feature has two layers:
 
 - **Search results page** (`/[locale]/search?q=...`) — server-side fetch with pagination, no client state
 - **Live search dropdown** — client component using TanStack Query with a 400ms debounce hook; queries hit `/api/search`, results are cached by query key for 5 minutes, and the dropdown supports full keyboard navigation
+- **Genre data cache** — server-side TMDB genre responses are cached for 24 hours with Next.js `unstable_cache`
 
 ## Testing
 

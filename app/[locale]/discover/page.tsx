@@ -1,5 +1,5 @@
 import { fetchDiscover } from "@/lib/tmdb";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
 import Pagination from "@/components/Pagination";
@@ -10,12 +10,11 @@ export default async function DiscoverPage({
 }: {
   searchParams: Promise<{ page?: string | string[] }>;
 }) {
-  const locale = await getLocale();
   const t = await getTranslations();
 
   const currentPage = getPage((await searchParams).page);
 
-  const movies = await fetchDiscover({ locale, page: currentPage });
+  const movies = await fetchDiscover({ page: currentPage });
 
   const totalPages = movies?.total_pages ?? 0;
 
