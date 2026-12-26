@@ -1,6 +1,7 @@
 "use client";
+
 import { useDebounce } from "@/hooks/useDebounce";
-import { Link } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
 import { searchMovies } from "@/lib/tmdb-client";
 import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
@@ -45,7 +46,7 @@ export default function Search() {
     const params = new URLSearchParams();
     params.set("q", query);
     params.set("page", "1");
-    router.push(`/${locale}/search?${params.toString()}`);
+    router.push(`/search?${params.toString()}`);
     setQuery("");
     setSelectedIndex(-1);
   };
@@ -111,7 +112,7 @@ export default function Search() {
             data.results.slice(0, 5).map((movie, index) => (
               <Link
                 key={movie.id}
-                href={`/${locale}/movie/${movie.id}`}
+                href={`/movie/${movie.id}`}
                 onClick={() => {
                   setQuery("");
                   setSelectedIndex(-1);

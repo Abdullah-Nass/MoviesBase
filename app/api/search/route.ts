@@ -3,6 +3,7 @@ import { NextRequest } from "next/server";
 
 export async function GET(req: NextRequest) {
   const q = req.nextUrl.searchParams.get("q") ?? "";
-  const movies = await fetchSearch({ q, page: 1 });
+  const locale = req.nextUrl.searchParams.get("locale") ?? "";
+  const movies = await fetchSearch({ locale, q, page: 1 });
   return Response.json(movies);
 }

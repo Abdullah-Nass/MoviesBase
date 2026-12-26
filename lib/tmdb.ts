@@ -72,18 +72,20 @@ export async function fetchTopRated({
 }
 export async function fetchSearch({
   q,
+  locale,
   page = 1,
 }: {
   q: string;
+  locale?: string;
   page?: number;
 }): Promise<movieResponse | null> {
   try {
-    const locale = await getLocale();
+    const language = locale ?? (await getLocale());
 
     const response = await axios.get<movieResponse>(
       `https://api.themoviedb.org/3/search/movie`,
       {
-        params: { language: locale, page, query: q },
+        params: { language, page, query: q },
         headers: { Authorization: `Bearer ${process.env.TMDB_TOKEN}` },
       },
     );
@@ -91,7 +93,8 @@ export async function fetchSearch({
       return null;
     }
     return response.data;
-  } catch {
+  } catch (error) {
+    console.error(error);
     return null;
   }
 }
