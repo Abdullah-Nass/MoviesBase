@@ -1,8 +1,7 @@
 import { Link } from "@/i18n/routing";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 export default async function Footer() {
-  const locale = await getLocale();
   const t = await getTranslations();
   const currentYear = new Date().getFullYear();
 
@@ -12,7 +11,7 @@ export default async function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">
           <div className="flex flex-col gap-4 md:col-span-1">
             <Link
-              href={`/${locale}`}
+              href="/"
               className="text-2xl font-bold tracking-wide text-emerald-600"
             >
               MOVIESBASE
@@ -29,7 +28,7 @@ export default async function Footer() {
             <ul className="flex flex-col gap-2">
               <li>
                 <Link
-                  href={`/${locale}/trending`}
+                  href="/trending"
                   className="text-sm text-neutral-400 transition-colors hover:text-emerald-400"
                 >
                   {t("trending.title")}
@@ -37,7 +36,7 @@ export default async function Footer() {
               </li>
               <li>
                 <Link
-                  href={`/${locale}/top_rated`}
+                  href="top_rated"
                   className="text-sm text-neutral-400 transition-colors hover:text-emerald-400"
                 >
                   {t("top_rated.title")}
@@ -45,7 +44,7 @@ export default async function Footer() {
               </li>
               <li>
                 <Link
-                  href={`/${locale}/discover`}
+                  href="discover"
                   className="text-sm text-neutral-400 transition-colors hover:text-emerald-400"
                 >
                   {t("discover.title")}

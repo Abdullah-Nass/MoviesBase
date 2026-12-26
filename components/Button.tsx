@@ -1,7 +1,6 @@
 import { Link } from "@/i18n/routing";
 import { faArrowLeft, faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useLocale } from "next-intl";
 
 export default function Button({
   content,
@@ -12,11 +11,10 @@ export default function Button({
   path: string;
   direction?: string;
 }) {
-  const locale = useLocale();
   return (
     <div className="mt-6 flex justify-center">
       <Link
-        href={`/${locale}/${path}`}
+        href={`//${path}`}
         className="group inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 transition-colors hover:text-emerald-700 whitespace-nowrap"
       >
         <span>{content}</span>

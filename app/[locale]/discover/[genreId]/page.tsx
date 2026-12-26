@@ -1,5 +1,5 @@
 import { fetchDiscover, fetchGenres } from "@/lib/tmdb";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
 import Pagination from "@/components/Pagination";
@@ -15,22 +15,19 @@ export default async function ByGenrePage({
   }>;
   params: Promise<{ genreId: string }>;
 }) {
-  const locale = await getLocale();
   const t = await getTranslations();
 
   const currentPage = getPage((await searchParams).page);
   const { genreId } = await params;
-  const getGenres = await fetchGenres({ locale });
-  if (!getGenres?.genres) {
+  const genres = await fetchGenres();
+  if (!genres?.genres) {
     notFound();
   }
-  const currentGenre = getGenres.genres.find(
-    (g) => g.id.toString() === genreId,
-  );
+  const currentGenre = genres.genres.find((g) => g.id.toString() === genreId);
   if (!currentGenre) {
     notFound();
   }
-  const movies = await fetchDiscover({ locale, page: currentPage, genreId });
+  const movies = await fetchDiscover({ page: currentPage, genreId });
 
   const totalPages = movies?.total_pages ?? 0;
 

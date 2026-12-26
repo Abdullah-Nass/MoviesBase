@@ -1,15 +1,15 @@
 import { genresResponse, movieResponse, movieType } from "@/types/tmdb";
 import axios from "axios";
+import { getLocale } from "next-intl/server";
 import { unstable_cache } from "next/cache";
 
 export async function fetchTrending({
-  locale,
   page = 1,
 }: {
-  locale: string;
   page?: number;
-}): Promise<movieResponse | null> {
+} = {}): Promise<movieResponse | null> {
   try {
+    const locale = await getLocale();
     const response = await axios.get<movieResponse>(
       `https://api.themoviedb.org/3/trending/movie/day`,
       {
@@ -24,15 +24,15 @@ export async function fetchTrending({
 }
 
 export async function fetchDiscover({
-  locale,
   page = 1,
   genreId,
 }: {
-  locale: string;
   page?: number;
   genreId?: string;
-}): Promise<movieResponse | null> {
+} = {}): Promise<movieResponse | null> {
   try {
+    const locale = await getLocale();
+
     const response = await axios.get<movieResponse>(
       `https://api.themoviedb.org/3/discover/movie`,
       {
@@ -51,13 +51,13 @@ export async function fetchDiscover({
   }
 }
 export async function fetchTopRated({
-  locale,
   page = 1,
 }: {
-  locale: string;
   page?: number;
-}): Promise<movieResponse | null> {
+} = {}): Promise<movieResponse | null> {
   try {
+    const locale = await getLocale();
+
     const response = await axios.get<movieResponse>(
       `https://api.themoviedb.org/3/movie/top_rated`,
       {
@@ -71,15 +71,15 @@ export async function fetchTopRated({
   }
 }
 export async function fetchSearch({
-  locale,
   q,
   page = 1,
 }: {
-  locale: string;
   q: string;
   page?: number;
 }): Promise<movieResponse | null> {
   try {
+    const locale = await getLocale();
+
     const response = await axios.get<movieResponse>(
       `https://api.themoviedb.org/3/search/movie`,
       {
@@ -96,7 +96,7 @@ export async function fetchSearch({
   }
 }
 
-const getGenres = unstable_cache(
+export const getGenres = unstable_cache(
   async (locale: string) => {
     try {
       const response = await axios.get<genresResponse>(
@@ -123,19 +123,16 @@ const getGenres = unstable_cache(
   },
 );
 
-export async function fetchGenres({
-  locale,
-}: {
-  locale: string;
-}): Promise<genresResponse | null> {
+export async function fetchGenres(): Promise<genresResponse | null> {
+  const locale = await getLocale();
+
   return getGenres(locale);
 }
 
-export async function fetchMovie(
-  locale: string,
-  movie_id: string,
-): Promise<movieType | null> {
+export async function fetchMovie(movie_id: string): Promise<movieType | null> {
   try {
+    const locale = await getLocale();
+
     const response = await axios.get<movieType>(
       `https://api.themoviedb.org/3/movie/${movie_id}`,
       {

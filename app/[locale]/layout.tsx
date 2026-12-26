@@ -3,11 +3,12 @@ import { getMessages } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import "../[locale]/globals.css";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Cairo } from "next/font/google";
 import { Metadata } from "next";
 import TanstackProvider from "@/components/tanstack-provider";
+import { fetchGenres } from "@/lib/tmdb";
+import Navbar from "@/components/Navbar";
 
 const cairo = Cairo({
   subsets: ["latin", "arabic"],
@@ -17,6 +18,7 @@ const cairo = Cairo({
 export const metadata: Metadata = {
   title: "MoviesBase",
 };
+
 export default async function LocaleLayout({
   children,
   params,
@@ -31,13 +33,14 @@ export default async function LocaleLayout({
   }
 
   const messages = await getMessages();
+  const genres = await fetchGenres();
 
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <body className={`${cairo.className} antialiased`}>
         <TanstackProvider>
           <NextIntlClientProvider messages={messages}>
-            <Navbar />
+            <Navbar genres={genres?.genres ?? []} />
             {children}
             <Footer />
           </NextIntlClientProvider>

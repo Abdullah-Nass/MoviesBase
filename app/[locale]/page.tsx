@@ -1,15 +1,15 @@
 import Button from "@/components/Button";
 import Section from "@/components/Section";
 import { fetchDiscover, fetchTopRated, fetchTrending } from "@/lib/tmdb";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 export default async function Home() {
-  const locale = await getLocale();
   const t = await getTranslations();
+
   const [trendingMovies, discoverMovies, topRatedMovies] = await Promise.all([
-    await fetchTrending({ locale }),
-    await fetchDiscover({ locale }),
-    await fetchTopRated({ locale }),
+    await fetchTrending(),
+    await fetchDiscover(),
+    await fetchTopRated(),
   ]);
 
   return (

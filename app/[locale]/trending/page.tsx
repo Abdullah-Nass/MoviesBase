@@ -1,5 +1,5 @@
 import { fetchTrending } from "@/lib/tmdb";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import Section from "@/components/Section";
 import Pagination from "@/components/Pagination";
 import Button from "@/components/Button";
@@ -10,12 +10,11 @@ export default async function TrendingPage({
 }: {
   searchParams: Promise<{ page?: string | string[] }>;
 }) {
-  const locale = await getLocale();
   const t = await getTranslations();
 
   const currentPage = getPage((await searchParams).page);
 
-  const movies = await fetchTrending({ locale, page: currentPage });
+  const movies = await fetchTrending({ page: currentPage });
 
   const totalPages = movies?.total_pages ?? 0;
 
