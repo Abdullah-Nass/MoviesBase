@@ -1,11 +1,12 @@
 import Button from "@/components/Button";
+import MovieCarousel from "@/components/movieHero/MoviesCarousel";
 import Section from "@/components/Section";
 import { fetchDiscover, fetchTopRated, fetchTrending } from "@/lib/tmdb";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 export default async function Home() {
   const t = await getTranslations();
-
+  const locale = await getLocale();
   const [trendingMovies, discoverMovies, topRatedMovies] = await Promise.all([
     await fetchTrending(),
     await fetchDiscover(),
@@ -14,6 +15,12 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-neutral-950 text-white">
+      {trendingMovies && (
+        <MovieCarousel
+          locale={locale}
+          movies={trendingMovies.results.slice(0, 10)}
+        />
+      )}
       {trendingMovies ? (
         <section className="relative overflow-hidden">
           <div className="pointer-events-none absolute -start-40 top-20 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl" />

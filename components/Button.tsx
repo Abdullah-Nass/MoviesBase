@@ -14,7 +14,7 @@ export default function Button({
   return (
     <div className="mt-6 flex justify-center">
       <Link
-        href={`//${path}`}
+        href={`/${path}`}
         className="group inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 transition-colors hover:text-emerald-700 whitespace-nowrap"
       >
         <span>{content}</span>
