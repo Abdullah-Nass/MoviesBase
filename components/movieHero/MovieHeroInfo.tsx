@@ -1,13 +1,16 @@
 import { Link } from "@/i18n/navigation";
 import { movieType } from "@/types/tmdb";
 import { Play, Star } from "lucide-react";
-
-export default function MovieHeroInfo({ movie }: { movie: movieType }) {
+type InfoProps = {
+  title: string;
+  movie: movieType;
+};
+export default function MovieHeroInfo({ movie, title }: InfoProps) {
   return (
     <div className="relative z-10 flex h-full max-w-3xl flex-col justify-center px-6 pb-12 pt-20 md:px-16 lg:px-24">
       <div className="animate-hero-content">
         <span className="mb-5 inline-block rounded-md bg-green-700 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">
-          Featured Movie
+          {title}
         </span>
 
         <h1 className="mb-4 text-4xl font-extrabold text-white sm:text-5xl md:text-6xl lg:text-7xl">

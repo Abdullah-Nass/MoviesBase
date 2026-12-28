@@ -1,4 +1,9 @@
 {
+  "hero": {
+    "previousMovie": "Previous movie",
+    "nextMovie": "Next movie",
+    "featured_movie": "Featured Movie"
+  },
   "nav": {
     "home": "Home",
     "search": "Search"

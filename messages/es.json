@@ -1,4 +1,9 @@
 {
+  "hero": {
+    "previousMovie": "Película anterior",
+    "nextMovie": "Siguiente película",
+    "featured_movie": "Película destacada"
+  },
   "nav": {
     "home": "Inicio",
     "search": "Buscar"

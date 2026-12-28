@@ -6,6 +6,7 @@ import { movieType } from "@/types/tmdb";
 import MovieHeroIndicator from "./MovieHeroIndicator";
 import MovieHeroControl from "./MovieHeroControl";
 import MovieHeroInfo from "./MovieHeroInfo";
+import { useTranslations } from "use-intl";
 
 interface MovieHeroProps {
   movies: movieType[];
@@ -17,7 +18,7 @@ const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/original";
 export default function MovieHero({ movies, locale }: MovieHeroProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-
+  const t = useTranslations();
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const SWIPE_THRESHOLD = 50;
 
@@ -94,12 +95,18 @@ export default function MovieHero({ movies, locale }: MovieHeroProps) {
 
       <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-black/20" />
 
-      <MovieHeroInfo key={`content-${movie.id}`} movie={movie} />
+      <MovieHeroInfo
+        title={t("hero.featured_movie")}
+        key={`content-${movie.id}`}
+        movie={movie}
+      />
       {movies.length > 1 && (
         <MovieHeroControl
           locale={locale}
           nextMovie={nextMovie}
           previousMovie={previousMovie}
+          nextMovieLabel={t("hero.nextMovie")}
+          previousMovieLabel={t("hero.previousMovie")}
         />
       )}
 
