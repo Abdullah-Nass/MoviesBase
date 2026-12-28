@@ -12,7 +12,7 @@ export default function MovieHeroIndicator({
   setActiveIndex,
 }: IndicatorProps) {
   return (
-    <div className="flex absolute bottom-8 right-8 z-20  gap-2 md:right-16">
+    <div className="flex absolute bottom-8 end-8 z-20  gap-2 md:end-16">
       {movies.map((item, index) => (
         <button
           key={item.id}
