@@ -7,6 +7,7 @@ MoviesBase is a movie discovery app built with Next.js, TypeScript, Tailwind CSS
 ## Features
 
 - Browse trending, top-rated, and discover movie sections
+- Hero carousel with autoplay, pause on hover, arrow and indicator controls, touch swipe gestures, and RTL-aware navigation
 - Live search dropdown with debounced TanStack Query fetching, result caching, and full keyboard navigation (↑ ↓ Enter Escape)
 - Full search results page with server-side pagination
 - Cached TMDB genre data for 24 hours on the server
